@@ -17,6 +17,11 @@ describe('Arc Utils', () => {
       expect(id).toHaveLength(26);
     });
 
+    // The expected value was generated with uuid 9.0.1. It must not change between uuid versions.
+    test('Generates a known id', () => {
+      expect(ArcUtils.Id.generateArcId('123', 'my-org')).toBe('RHTREI7M35LE5E3FUHOAOB4NZ4');
+    });
+
     test('Same identifiers and namespaces', () => {
       const id1 = ArcUtils.Id.generateArcId('1', namespace);
       const id2 = ArcUtils.Id.generateArcId('1', namespace);
